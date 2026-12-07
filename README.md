@@ -13,8 +13,24 @@ It supports `INPUT`, `CONSTRUCT`, `DISPLAY`, `DISPLAY ARRAY` and `INPUT ARRAY`; 
 says what has been tested.
 
 fglpkg package `fgldaterange`. The BDL side is built and tested with Genero BDL 6.00.03. The
-widget builds on GBC 6.00.04, 6.00.07 and 6.00.09, and the current code has not yet been run in a
-browser: see "Status".
+widget builds on GBC 6.00.04, 6.00.07, 6.00.09 and 6.00.10, and has been run in a browser on
+6.00.10, 6.00.09 and 6.00.04: see "Status" for what was and was not checked.
+
+## Documentation
+
+Start with the user guide: it takes you from the install to a working field and has a recipe for
+each statement. This README is the reference.
+
+| Document | What it is | Read it with |
+| -------- | ---------- | ------------ |
+| [USERGUIDE.md](USERGUIDE.md) | How to use the field in an application: set-up, a first field, the BDL helper, a recipe for each statement, troubleshooting | `fglpkg docs fgldaterange USERGUIDE.md` |
+| `README.md` | This reference: the style attributes, how the widget is built, the libraries, its limits, what has been tested | `fglpkg docs fgldaterange README.md` |
+| [GBC-SETUP.md](GBC-SETUP.md) | The steps to add the widget to a GBC customization | `fglpkg docs fgldaterange GBC-SETUP.md` |
+| [CHANGELOG.md](CHANGELOG.md) | What changed in each version | `fglpkg docs fgldaterange CHANGELOG.md` |
+
+`fglpkg docs fgldaterange` lists them. The examples, the tests and the browser checklist
+[TESTING.md](https://github.com/4js-mikefolcher/fgl-daterange/blob/main/TESTING.md) are not part
+of the package: they are in the [repository](https://github.com/4js-mikefolcher/fgl-daterange).
 
 ## What is in the package
 
@@ -89,8 +105,8 @@ to load.
 
 The same files work in two generations of GBC, with no choice for you to make:
 
-- GBC 6.00.07 and 6.00.09, where classes are written with jsface (`context.oo.Class`) inside
-  `modulum(...)` modules.
+- GBC 6.00.07, 6.00.09 and 6.00.10, where classes are written with jsface (`context.oo.Class`)
+  inside `modulum(...)` modules.
 - A GBC where jsface and `modulum` are removed and classes are native ES6 classes declared with
   `context.declare` (the 6.00.04 tree).
 
@@ -99,10 +115,13 @@ time (`typeof modulum === "function"`) and creates each class the way that GBC e
 `DateRangeWidget.js` is written once, against it. The two cannot be separate files, because the
 build imports every `.js` under `js/` and the wrong one would fail to load.
 
-It builds on GBC 6.00.04, 6.00.07 and 6.00.09. The built widget has been loaded in a browser on
-**none** of them yet: see "Status".
+It builds on GBC 6.00.04, 6.00.07, 6.00.09 and 6.00.10, and has been run in a browser on 6.00.10
+and 6.00.09 (the first generation) and 6.00.04 (the second): see "Status".
 
 ### Using it in a form
+
+[USERGUIDE.md](USERGUIDE.md) has a complete form and the BDL for each statement; this is the
+reference.
 
 1. A 4ST style sets the `customWidget` attribute, as for TagEdit
    (`examples/DateRangeDemo.4st` has ready-made styles):
@@ -295,7 +314,8 @@ a dynamic `import()`.
 
 What has been checked, and what has not. Read this before relying on the widget.
 
-- **Builds:** `gbc build --vite` succeeds with the widget in GBC 6.00.09, 6.00.07 and 6.00.04.
+- **Builds:** `gbc build --vite` succeeds with the widget in GBC 6.00.10, 6.00.09, 6.00.07 and
+  6.00.04.
 - **Node checks, not in the repository:** the class definition, in both generations, run against
   GBC's real jsface, `modulum` and `WidgetFactory` code, with stand-ins for the widget base
   classes; the value conversions for INPUT, LABEL and CONSTRUCT.
@@ -306,12 +326,18 @@ What has been checked, and what has not. Read this before relying on the widget.
   '2026-11-19'` (14 orders), a single date and `>=date` work, and the runtime keeps in the field
   exactly what was typed. These checks are the 28 tests of `make uitest` (see "Examples"). The
   Ghost Client runs no browser code, so none of this involves the widget.
-- **Run in a browser:** the original widget, which handled INPUT and LABEL only, was run on GBC
-  6.00.09. The current code has **not** been loaded in a browser on any GBC. That includes the
-  CONSTRUCT and table support, the changes to INPUT that came with them (clipboard, undo, no
-  autonext), and the 6.00.04 generation: all of it was written from GBC's source.
-  [TESTING.md](TESTING.md) is the checklist, and each screen of `examples/` exercises one row of
-  "Where it works".
+- **Run in a browser:** the author ran the examples in a browser, on a standalone `httpdispatch`
+  (see `make gas`), on GBC 6.00.09 (the jsface and `modulum` generation) and on GBC 6.00.04
+  (native ES6 classes), each with the widget built into it. The results of those two runs are not
+  recorded here. On 7 December 2026 part of the checklist was run again by hand on GBC 6.00.10
+  (the jsface and `modulum` generation), in the built-in browser of the Claude desktop app
+  (Chromium 156, en-US, dark theme): the widget loads with no console error, and the five
+  example screens work for what was run. TESTING.md ("Results") lists what passed and what was
+  not run. GBC 6.00.07 is of the same generation as 6.00.09 and 6.00.10 and builds, but has not
+  been run in a browser. The checklist is
+  [TESTING.md](https://github.com/4js-mikefolcher/fgl-daterange/blob/main/TESTING.md), and each
+  screen of `examples/` exercises one row of "Where it works": run it on your own GBC and theme
+  before you rely on the widget.
 
 ## The BDL helper
 
@@ -386,7 +412,8 @@ bundles, copied to a path without a space: `make uitest GGCDIR=/path/to/ggc`. Th
 with "GGC not found" when `ggc.jar` is missing. It sets `DBDATE=MDY4/` and
 runs the application on an empty SQLite file in `bin/uitest/run`, so it never touches
 `examples/daterangedemo.db`. Reports and logs are in `bin/uitest/out`. The widget itself is not
-involved: that is [TESTING.md](TESTING.md).
+involved: that is
+[TESTING.md](https://github.com/4js-mikefolcher/fgl-daterange/blob/main/TESTING.md).
 
 To try the widget in a browser, `make gas` builds it into a GBC and serves the examples with a
 standalone `httpdispatch`:
@@ -427,7 +454,8 @@ make check           # fglpkg lint and fglpkg pack --list
 ```
 
 `make check` shows what a release would contain: the compiled `DateRangeHelper.42m` under
-`com/fourjs/fgldaterange/`, the `gbc/` folder, and the docs.
+`com/fourjs/fgldaterange/`, the `gbc/` folder, and the docs (`README.md`, `USERGUIDE.md`,
+`GBC-SETUP.md`, `CHANGELOG.md` and `LICENSE`, as listed under `docs` in `fglpkg.json`).
 
 ## License
 
