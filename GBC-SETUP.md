@@ -20,6 +20,10 @@ daterangepicker, unmodified).
 
 ## 2. Copy both folders into the customization
 
+When you upgrade, delete the customization's old `js/daterange` and `vendor/daterange` first,
+instead of copying over them: a file that a new version renames or drops (version 0.1.0 had
+`DateRangeWidget.tpl.html`) would stay behind.
+
 Keep their place: the widget imports its libraries as `../../vendor/daterange`. For a
 customization `customization/acme` in a GBC project:
 
@@ -71,5 +75,7 @@ form field uses that style:
 EDIT cPeriod = FORMONLY.period TYPE VARCHAR, STYLE = "dateRange", SCROLL;
 ```
 
-`SCROLL` is required on a field that a dialog edits, because of the JSON value. The package
-README describes the style attributes, the statements the widget works in, and the BDL helper.
+`SCROLL` is required on a field that a dialog edits, because of the JSON value. The user guide
+(`fglpkg docs fgldaterange USERGUIDE.md`) goes on from here: a first field, and a recipe for
+each statement. The package README is the reference for the style attributes, the statements the
+widget works in, and the BDL helper.
